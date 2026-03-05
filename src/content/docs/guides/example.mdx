@@ -1,0 +1,118 @@
+---
+title: Example Guide
+description: A guide in my new Starlight docs site.
+---
+
+import { Steps } from '@astrojs/starlight/components'
+import { LinkCard } from 'starlight-theme-nova/components'
+import { LinkButton } from 'starlight-theme-nova/components'
+import { CodeTabItem, CodeTabs } from 'starlight-theme-nova/components'
+import { CodePackageManagers } from 'starlight-theme-nova/components'
+
+Guides lead a user through a specific task they want to accomplish, often with a sequence of steps.
+Writing a good guide requires thinking about what your users are trying to do.
+
+## Further reading
+
+- Read [about how-to guides](https://diataxis.fr/how-to-guides/) in the Diátaxis framework
+
+## Steps 
+
+<Steps>
+1. Import the component into your MDX file:
+   ```js
+   import { Steps } from '@astrojs/starlight/components'
+   ```
+2. Wrap `<Steps>` around your ordered list items.
+</Steps>
+
+## Link cards
+
+
+<LinkCard title="Authoring Markdown" href="/guides/authoring-content/" />
+<LinkCard
+  title="Internationalization"
+  href="/guides/i18n/"
+  description="Configure Starlight to support multiple languages."
+/>
+
+
+## Link buttons 
+
+
+<div>
+  <LinkButton href="/guide/getting-started/">Primary</LinkButton>
+  <LinkButton href="/guide/markdown/" variant="secondary">
+    Secondary
+  </LinkButton>
+  <LinkButton
+    href="https://docs.astro.build"
+    variant="minimal"
+    icon="external"
+    iconPlacement="start"
+  >
+    Minimal with external icon
+  </LinkButton>
+</div>
+<div>
+  <LinkButton href="/guide/markdown/" variant="secondary" icon="right-arrow">
+    Right Arrow
+  </LinkButton>
+  <LinkButton
+    href="/guide/markdown/"
+    variant="secondary"
+    icon="left-arrow"
+    iconPlacement="start"
+  >
+    Left Arrow
+  </LinkButton>
+</div>
+
+## Code Tabs
+
+
+
+<CodeTabs>
+  <CodeTabItem
+    label="index.js"
+    lang="js"
+    code={`function () {\n  console.log('Hello, JS!')\n}`}
+  />
+  <CodeTabItem
+    label="index.ts"
+    lang="ts"
+    code={`function (): void {\n  console.log('Hello, TS!')\n}`}
+  />
+  <CodeTabItem
+    label="styles/global.css"
+    lang="css"
+    code={`.my-class {\n  background-color: red;\n}`}
+  />
+  <CodeTabItem
+    label="package.json"
+    lang="json"
+    code={JSON.stringify(
+      {
+        name: 'my-project',
+        version: '1.0.0',
+        description: 'My project',
+        main: 'index.js',
+        scripts: {
+          dev: 'astro dev',
+          build: 'astro build',
+        },
+        author: 'John Doe',
+        license: 'MIT',
+      },
+      null,
+      2,
+    )}
+  />
+</CodeTabs>
+
+## Code Package Managers
+
+<CodePackageManagers
+  packages="starlight-theme-nova @astrojs/starlight"
+  dev={true}
+/>
